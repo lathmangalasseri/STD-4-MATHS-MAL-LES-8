@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ml" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ഇങ്ങനെ അളക്കാം - STD 4 Maths Unit 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700;800&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: '#009688', // Teal
+                    secondary: '#FF9800', // Orange
+                    accent: '#E91E63', // Pink
+                    customBlue: '#2196F3',
+                    customGreen: '#4CAF50',
+                    customPurple: '#9C27B0',
+                },
+                fontFamily: {
+                    sans: ['Anek Malayalam', 'sans-serif'],
+                },
+                boxShadow: {
+                    'soft': '0 8px 20px rgba(0,0,0,0.15)',
+                    'inner-soft': 'inset 0 2px 4px rgba(0,0,0,0.1)',
+                }
+            }
+        }
+    }
+</script>
+<style>
+    body { 
+        background: linear-gradient(180deg, #E0F2F1 0%, #B2DFDB 40%, #ffffff 100%); 
+        min-height: 100vh; 
+        color: #263238; 
+    }
+    .screen { display: none; animation: fadeIn 0.3s ease-in-out; }
+    .screen.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .btn-gradient-1 { background: linear-gradient(135deg, #009688, #00796B); }
+    .btn-gradient-2 { background: linear-gradient(135deg, #FF9800, #F57C00); }
+    .btn-gradient-3 { background: linear-gradient(135deg, #E91E63, #C2185B); }
+    .btn-gradient-4 { background: linear-gradient(135deg, #2196F3, #1976D2); }
+    .btn-gradient-5 { background: linear-gradient(135deg, #9C27B0, #7B1FA2); }
+    .btn-gradient-6 { background: linear-gradient(135deg, #4CAF50, #388E3C); }
+    .btn-gradient-7 { background: linear-gradient(135deg, #FF5722, #E64A19); }
+    .btn-gradient-8 { background: linear-gradient(135deg, #607D8B, #455A64); }
+
+    .btn-menu {
+        transition: transform 0.2s, box-shadow 0.2s;
+        box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+    }
+    .btn-menu:active {
+        transform: translateY(4px);
+        box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+    }
+
+    .fillbox {
+        border: 2px solid #90A4AE; border-radius: 8px; padding: 4px 8px;
+        font-family: inherit; font-weight: bold; color: #004D40;
+        text-align: center; background: white; outline: none;
+    }
+    .fillbox:focus { border-color: #009688; }
+    
+    .ruler-container {
+        position: relative; width: 100%; max-width: 600px; margin: 20px auto;
+        height: 60px; background: #FFF3E0; border: 2px solid #FFB74D; border-radius: 8px;
+        display: flex; align-items: flex-end; padding-bottom: 5px;
+    }
+    .ruler-mark {
+        position: absolute; bottom: 0; width: 1px; background: #333;
+    }
+    .ruler-mark.cm { height: 25px; width: 2px; }
+    .ruler-mark.mm { height: 10px; }
+    .ruler-mark.half { height: 15px; }
+    .ruler-text {
+        position: absolute; bottom: 30px; transform: translateX(-50%);
+        font-size: 12px; font-weight: bold;
+    }
+
+    @media print {
+        header, .no-print, .btn-menu, .controls, .progress-container, .back-btn { display: none !important; }
+        body { background: white !important; }
+        .content-box { box-shadow: none; border: none; padding: 0; }
+        #unitQPScreen.screen { display: flex !important; }
+        #unitQPScreen .section-header { display: none !important; }
+    }
+</style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+<div id="app" class="relative z-10 max-w-5xl mx-auto min-h-screen flex flex-col p-4">
+    <header class="bg-white/95 p-3 sm:p-4 rounded-2xl shadow-soft flex justify-between items-center mb-4 flex-wrap gap-3">
+        <div class="logo-area flex items-center gap-3 cursor-pointer" onclick="showScreen('homeScreen')">
+            <div class="text-3xl sm:text-4xl">📏</div>
+            <div>
+                <h1 class="text-xl sm:text-2xl text-primary font-extrabold">ഇങ്ങനെ അളക്കാം</h1>
+                <span class="text-xs sm:text-sm bg-accent text-white px-2 py-1 rounded-full font-bold">STD 4 · MATHS · UNIT 8</span>
+            </div>
+        </div>
+        <div class="stats-bar flex items-center gap-4 bg-yellow-100 px-4 py-2 rounded-full border-2 border-yellow-500 font-bold text-lg">
+            <div class="stat-item flex items-center gap-1" title="Score">⭐ <span id="valScore">0</span></div>
+        </div>
+        <div class="controls flex gap-2 no-print">
+            <button class="w-10 h-10 bg-white border-2 border-gray-300 rounded-full flex justify-center items-center text-lg shadow-sm hover:scale-110 transition-transform" id="btnAudioToggle" onclick="toggleAudio()" title="Sound">🔊</button>
+            <button class="w-10 h-10 bg-white border-2 border-gray-300 rounded-full flex justify-center items-center text-lg shadow-sm hover:scale-110 transition-transform" onclick="printPage()" title="Print">🖨️</button>
+            <button class="w-10 h-10 bg-white border-2 border-gray-300 rounded-full flex justify-center items-center text-lg shadow-sm hover:scale-110 transition-transform" onclick="showScreen('homeScreen')" title="Home">🏠</button>
+        </div>
+    </header>
+
+    <div id="homeScreen" class="screen flex-col items-center w-full flex-1 active">
+        <div class="home-card bg-white/95 rounded-3xl p-6 sm:p-8 text-center shadow-soft w-full max-w-4xl mx-auto border-4 border-white">
+            <h1 class="text-3xl sm:text-4xl text-teal-700 font-extrabold mb-2">📏 ഇങ്ങനെ അളക്കാം</h1>
+            <h2 class="text-lg sm:text-xl text-orange-600 font-bold mb-4">യൂണിറ്റ് 8 : ഗണിതം (STD 4)</h2>
+            <div class="bg-teal-50 border-l-4 border-teal-500 p-3 mx-auto max-w-xl italic text-teal-800 rounded-md font-semibold mb-6">
+                "നീളം, ദൂരം എന്നിവ അളക്കുന്നതിനെക്കുറിച്ച് പഠിക്കാം."
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full">
+                <button class="btn-menu btn-gradient-1 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('learn')">
+                    <span class="text-3xl">📖</span> പഠിക്കാം
+                </button>
+                <button class="btn-menu btn-gradient-2 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('activities')">
+                    <span class="text-3xl">🎮</span> പ്രവർത്തനങ്ങൾ
+                </button>
+                <button class="btn-menu btn-gradient-4 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('conversion')">
+                    <span class="text-3xl">🔄</span> അളവുകൾ മാറ്റാം
+                </button>
+                <button class="btn-menu btn-gradient-3 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('problems')">
+                    <span class="text-3xl">💡</span> പ്രശ്നപരിഹാരം
+                </button>
+                <button class="btn-menu btn-gradient-6 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('worksheets')">
+                    <span class="text-3xl">📝</span> വർക്ക്ഷീറ്റുകൾ
+                </button>
+                <button class="btn-menu btn-gradient-7 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="showScreen('quizScreen')">
+                    <span class="text-3xl">❓</span> ക്വിസ്
+                </button>
+                <button class="btn-menu btn-gradient-5 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="showScreen('examMenuScreen')">
+                    <span class="text-3xl">📄</span> പരീക്ഷകൾ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="chooseScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2" id="chooseTitle">വിഭാഗം തിരഞ്ഞെടുക്കുക</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-6 shadow-soft w-full max-w-4xl mx-auto border-2 border-white">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="chooseList">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <div id="examMenuScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2">📄 പരീക്ഷകൾ</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-6 shadow-soft w-full max-w-2xl mx-auto border-2 border-white text-center">
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <button class="btn-menu btn-gradient-5 px-4 py-6 rounded-2xl text-xl font-bold text-white flex flex-col items-center justify-center gap-3" onclick="showScreen('modelQPScreen')">
+                    <span class="text-4xl">📋</span>
+                    മോഡൽ ചോദ്യപേപ്പർ
+                </button>
+                <button class="btn-menu btn-gradient-6 px-4 py-6 rounded-2xl text-xl font-bold text-white flex flex-col items-center justify-center gap-3" onclick="showScreen('unitQPScreen')">
+                    <span class="text-4xl">📝</span>
+                    യൂണിറ്റ് ടെസ്റ്റ്
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="contentScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2" id="contentTitle">Content</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="goBackFromContent()">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-6 shadow-soft w-full max-w-4xl mx-auto border-2 border-white" id="contentBody">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+
+    <div id="quizScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2">❓ അളവുകൾ ക്വിസ്</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-6 shadow-soft w-full max-w-3xl mx-auto border-2 border-white">
+            <div id="quizScoreBox" class="hidden bg-yellow-100 border-2 border-yellow-500 rounded-xl p-4 text-center text-xl font-bold mb-4"></div>
+            <div id="quizContainer" class="space-y-4"></div>
+            <div class="text-center mt-6">
+                <button class="bg-gradient-to-r from-teal-500 to-teal-700 text-white px-8 py-3 rounded-full text-xl font-bold shadow-lg hover:scale-105 transition-transform" onclick="submitQuiz()">✅ ഉത്തരങ്ങൾ നൽകുക</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modelQPScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2">📋 മോഡൽ ചോദ്യപേപ്പർ</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('examMenuScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-8 shadow-soft w-full max-w-3xl mx-auto border-2 border-white" id="modelQPContainer">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <div id="unitQPScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft section-header">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2">📄 യൂണിറ്റ് ടെസ്റ്റ്</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('examMenuScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white rounded-xl p-5 sm:p-10 shadow-soft w-full max-w-4xl mx-auto text-black" style="font-family: 'Anek Malayalam', serif;">
+            <div class="flex justify-center gap-4 mb-6 no-print">
+                <button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold shadow hover:bg-blue-700" onclick="window.print()">🖨️ Print</button>
+            </div>
+            <div id="unitQPPaper">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="feedbackModal" class="fixed inset-0 bg-black/70 z-50 hidden justify-center items-center p-4">
+    <div class="bg-white rounded-3xl p-8 text-center max-w-sm w-full border-4 border-yellow-400 shadow-2xl transform scale-95 transition-transform duration-300" id="modalContent">
+        <div class="text-6xl mb-4" id="modalIcon">🏅</div>
+        <h2 class="text-2xl font-extrabold text-teal-700 mb-2" id="modalTitle">കൊള്ളാം!</h2>
+        <p class="text-lg font-semibold text-gray-700 mb-6" id="modalMsg">ഉത്തരം ശരിയാണ്!</p>
+        <button class="bg-teal-600 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-teal-700 transition-colors" onclick="closeModal()">തുടരുക</button>
+    </div>
+</div>
+
+<script>
+    // App State
+    let state = {
+        score: 0,
+        audioEnabled: true,
+        currentSection: null,
+        lastMenu: null,
+        quizSubmitted: false
+    };
+
+    // Content Data for Unit 8
+    const CONTENT_DATA = {
+        learn: [
+            { id: 'measure_basics', icon: '📏', title: 'കൃത്യമായി അളക്കാം', desc: 'സെൻ്റിമീറ്ററും മില്ലിമീറ്ററും ഉപയോഗിച്ച് നീളം അളക്കാം' },
+            { id: 'distance_basics', icon: '🛣️', title: 'ദൂരം അളക്കാം', desc: 'മീറ്ററും കിലോമീറ്ററും' }
+        ],
+        activities: [
+            { id: 'act_ruler', icon: '✏️', title: 'സ്കെയിൽ വായന', desc: 'ചിത്രത്തിലെ വസ്തുക്കളുടെ നീളം കണ്ടെത്തുക' },
+            { id: 'act_add_length', icon: '➕', title: 'നീളം കൂട്ടാം', desc: 'രണ്ട് അളവുകൾ തമ്മിൽ കൂട്ടാം' }
+        ],
+        conversion: [
+            { id: 'conv_cm_mm', icon: '🔄', title: 'സെ.മീ - മി.മീ', desc: 'സെന്റിമീറ്ററിനെ മില്ലിമീറ്ററാക്കാം' },
+            { id: 'conv_km_m', icon: '🏃', title: 'കിലോമീറ്റർ - മീറ്റർ', desc: 'ദൂരത്തിന്റെ അളവുകൾ മാറ്റിയെഴുതാം' }
+        ],
+        problems: [
+            { id: 'prob_wire', icon: '🔌', title: 'കേബിൾ വലിക്കാം', desc: 'ദൂരവുമായി ബന്ധപ്പെട്ട പ്രശ്നപരിഹാരം' },
+            { id: 'prob_road', icon: '🛣️', title: 'റോഡ് ടാറിങ്ങ്', desc: 'ടാറ് ചെയ്യാനുള്ള ദൂരം കണ്ടെത്താം' }
+        ],
+        worksheets: [
+            { id: 'ws_ribbon', icon: '🎀', title: 'റിബൺ മുറിക്കാം', desc: 'നീളവുമായി ബന്ധപ്പെട്ട ചോദ്യങ്ങൾ' },
+            { id: 'ws_distance', icon: '🚲', title: 'യാത്രാദൂരം', desc: 'സൈക്കിൾ യാത്രയിലെ ദൂരം കണക്കാക്കാം' }
+        ]
+    };
+
+    const NOTES = {
+        measure_basics: [
+            "സ്കെയിലിൽ അടുത്തടുത്ത വലിയ വരകൾക്കിടയിലുള്ള അകലം ഒരു സെൻ്റിമീറ്റർ (cm) ആണ്.",
+            "അടുത്തടുത്ത സെൻ്റിമീറ്റർ വരകൾക്കിടയിൽ 10 ചെറിയ അകലങ്ങളുണ്ട്.",
+            "ചെറിയ രണ്ടു വരകൾക്കിടയിലെ അകലം ഒരു മില്ലിമീറ്റർ (mm) ആണ്.",
+            "<span class='text-xl text-teal-800 bg-teal-100 px-2 rounded'>1 സെൻ്റിമീറ്റർ = 10 മില്ലിമീറ്റർ</span>",
+            "ഒരു പെൻസിലിന്റെ നീളം 5 സെൻ്റിമീറ്ററും 7 മില്ലിമീറ്ററും ആണെങ്കിൽ, അതിനെ 57 മില്ലിമീറ്റർ എന്നും പറയാം."
+        ],
+        distance_basics: [
+            "വലിയ ദൂരങ്ങൾ അളക്കാൻ നമ്മൾ മീറ്ററും (m) കിലോമീറ്ററും (km) ഉപയോഗിക്കുന്നു.",
+            "<span class='text-xl text-teal-800 bg-teal-100 px-2 rounded'>1 മീറ്റർ = 100 സെൻ്റിമീറ്റർ</span>",
+            "<span class='text-xl text-teal-800 bg-teal-100 px-2 rounded'>1 കിലോമീറ്റർ = 1000 മീറ്റർ</span>",
+            "അര കിലോമീറ്റർ = 500 മീറ്റർ",
+            "കാൽ കിലോമീറ്റർ = 250 മീറ്റർ",
+            "മുക്കാൽ കിലോമീറ്റർ = 750 മീറ്റർ"
+        ]
+    };
+
+    const QUIZ_QUESTIONS = [
+        { q: "1 സെൻ്റിമീറ്റർ എന്നാൽ എത്ര മില്ലിമീറ്റർ ആണ്?", options: ["10", "100", "5", "1000"], ans: 0 }, 
+        { q: "1 കിലോമീറ്റർ എന്നാൽ എത്ര മീറ്റർ ആണ്?", options: ["100", "10", "1000", "500"], ans: 2 }, 
+        { q: "രണ്ടര കിലോമീറ്റർ എന്നാൽ എത്ര മീറ്റർ?", options: ["250 മീറ്റർ", "2500 മീറ്റർ", "2050 മീറ്റർ", "1500 മീറ്റർ"], ans: 1 },
+        { q: "4 സെൻ്റിമീറ്റർ 5 മില്ലിമീറ്റർ എന്നാൽ ആകെ എത്ര മില്ലിമീറ്റർ?", options: ["45 മി.മീ", "9 മി.മീ", "405 മി.മീ", "54 മി.മീ"], ans: 0 },
+        { q: "ഒന്നര മീറ്റർ എന്നാൽ എത്ര സെൻ്റിമീറ്റർ?", options: ["150 സെ.മീ", "105 സെ.മീ", "1500 സെ.മീ", "50 സെ.മീ"], ans: 0 }
+    ];
+
+    // Audio Context
+    let audioCtx = null;
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSound(type) {
+        if (!state.audioEnabled) return;
+        initAudio();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+            osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.3);
+            gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+            osc.start(now); osc.stop(now + 0.4);
+        } else if (type === 'wrong') {
+            osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now); osc.frequency.linearRampToValueAtTime(130, now + 0.3);
+            gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+            osc.start(now); osc.stop(now + 0.35);
+        } else if (type === 'click') {
+            osc.type = 'triangle'; osc.frequency.setValueAtTime(400, now);
+            gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+            osc.start(now); osc.stop(now + 0.08);
+        }
+    }
+
+    function toggleAudio() {
+        state.audioEnabled = !state.audioEnabled;
+        document.getElementById('btnAudioToggle').innerText = state.audioEnabled ? '🔊' : '🔇';
+    }
+
+    // UI Navigation
+    function showScreen(id) {
+        playSound('click');
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(id === 'quizScreen') renderQuiz();
+        if(id === 'modelQPScreen') renderModelQP();
+        if(id === 'unitQPScreen') renderUnitQP();
+    }
+
+    function goBackFromContent() {
+        if(state.lastMenu) {
+            openChoose(state.lastMenu);
+        } else {
+            showScreen('homeScreen');
+        }
+    }
+
+    function openChoose(section) {
+        state.lastMenu = section;
+        state.currentSection = section;
+        
+        const titles = {
+            'learn': '📖 പഠിക്കാം',
+            'activities': '🎮 പ്രവർത്തനങ്ങൾ',
+            'conversion': '🔄 അളവുകൾ മാറ്റാം',
+            'problems': '💡 പ്രശ്നപരിഹാരം',
+            'worksheets': '📝 വർക്ക്ഷീറ്റുകൾ'
+        };
+        
+        document.getElementById('chooseTitle').innerText = titles[section] || 'വിഭാഗം';
+        
+        const list = document.getElementById('chooseList');
+        list.innerHTML = '';
+        
+        CONTENT_DATA[section].forEach(item => {
+            const btn = document.createElement('button');
+            btn.className = "bg-white border-4 border-teal-100 rounded-2xl p-4 flex items-center gap-4 hover:border-teal-400 hover:bg-teal-50 transition-all text-left shadow-sm";
+            btn.onclick = () => renderContent(item.id, item.title);
+            btn.innerHTML = `
+                <div class="text-4xl">${item.icon}</div>
+                <div>
+                    <div class="text-xl font-bold text-teal-800">${item.title}</div>
+                    <div class="text-sm text-gray-600 font-semibold">${item.desc}</div>
+                </div>
+            `;
+            list.appendChild(btn);
+        });
+        
+        showScreen('chooseScreen');
+    }
+
+    function renderContent(id, title) {
+        document.getElementById('contentTitle').innerText = title;
+        const body = document.getElementById('contentBody');
+        body.innerHTML = '';
+
+        if(id === 'measure_basics' || id === 'distance_basics') {
+            const notes = NOTES[id];
+            let html = `<div class="space-y-4">`;
+            notes.forEach(note => {
+                html += `<div class="bg-teal-50 border-l-4 border-teal-500 p-4 rounded-r-lg text-lg font-semibold text-teal-900">${note}</div>`;
+            });
+            html += `</div>`;
+            body.innerHTML = html;
+        } 
+        else if (id === 'act_ruler') renderRulerActivity(body);
+        else if (id === 'act_add_length') renderAddLengthActivity(body);
+        else if (id === 'conv_cm_mm') renderConvCmMM(body);
+        else if (id === 'conv_km_m') renderConvKmM(body);
+        else if (id === 'prob_wire') renderProbWire(body);
+        else if (id === 'prob_road') renderProbRoad(body);
+        else if (id === 'ws_ribbon') renderWSRibbon(body);
+        else if (id === 'ws_distance') renderWSDistance(body);
+
+        showScreen('contentScreen');
+    }
+
+    function drawRuler() {
+        let marks = '';
+        for(let i=0; i<=150; i++) {
+            let cls = 'mm';
+            let left = (i / 150) * 100;
+            if (i % 10 === 0) {
+                cls = 'cm';
+                marks += `<div class="ruler-text" style="left: ${left}%;">${i/10}</div>`;
+            } else if (i % 5 === 0) {
+                cls = 'half';
+            }
+            marks += `<div class="ruler-mark ${cls}" style="left: ${left}%;"></div>`;
+        }
+        return marks;
+    }
+
+    function renderRulerActivity(container) {
+        container.innerHTML = `
+            <div class="bg-orange-50 border-4 border-orange-200 rounded-2xl p-6 text-center">
+                <h3 class="text-2xl font-bold text-orange-800 mb-6">പെൻസിലിന്റെ നീളം കണ്ടെത്തുക</h3>
+                <div class="relative max-w-[600px] mx-auto h-16 mb-2">
+                    <div class="absolute bg-red-400 h-6 top-10 rounded-l-md" style="left: 0; width: ${ (74/150)*100 }%; border-right: 15px solid #333; border-top-right-radius: 50%; border-bottom-right-radius: 50%;"></div>
+                </div>
+                <div class="ruler-container shadow-inner mb-6">
+                    ${drawRuler()}
+                </div>
+                <p class="text-lg font-semibold mb-4 text-gray-700">മുകളിലെ ചിത്രത്തിൽ കാണിച്ചിരിക്കുന്ന പെൻസിലിന്റെ നീളം എത്രയാണ്?</p>
+                
+                <div class="flex justify-center items-center gap-4 flex-wrap mb-4">
+                    <input type="number" id="rul_cm" class="fillbox w-20 text-xl"> <span class="font-bold text-lg">സെ.മീ</span>
+                    <input type="number" id="rul_mm" class="fillbox w-20 text-xl"> <span class="font-bold text-lg">മി.മീ</span>
+                </div>
+                <div class="flex justify-center items-center gap-4 flex-wrap mb-6">
+                    <span class="font-bold text-lg">അതായത് ആകെ:</span>
+                    <input type="number" id="rul_tot_mm" class="fillbox w-24 text-xl"> <span class="font-bold text-lg">മില്ലിമീറ്റർ</span>
+                </div>
+
+                <button class="bg-orange-500 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-orange-600 shadow" onclick="checkRulerActivity()">പരിശോധിക്കുക</button>
+            </div>
+        `;
+    }
+
+    function checkRulerActivity() {
+        const cm = parseInt(document.getElementById('rul_cm').value);
+        const mm = parseInt(document.getElementById('rul_mm').value);
+        const tot = parseInt(document.getElementById('rul_tot_mm').value);
+        let allCorrect = true;
+
+        if(cm === 7) document.getElementById('rul_cm').style.borderColor = '#4CAF50';
+        else { document.getElementById('rul_cm').style.borderColor = '#F44336'; allCorrect = false; }
+        
+        if(mm === 4) document.getElementById('rul_mm').style.borderColor = '#4CAF50';
+        else { document.getElementById('rul_mm').style.borderColor = '#F44336'; allCorrect = false; }
+
+        if(tot === 74) document.getElementById('rul_tot_mm').style.borderColor = '#4CAF50';
+        else { document.getElementById('rul_tot_mm').style.borderColor = '#F44336'; allCorrect = false; }
+
+        if(allCorrect) handleCorrect("കൃത്യം! 7 സെ.മീ 4 മി.മീ = 74 മി.മീ");
+        else handleWrong();
+    }
+
+    function renderAddLengthActivity(container) {
+         container.innerHTML = `
+            <div class="bg-blue-50 border-4 border-blue-200 rounded-2xl p-6">
+                <h3 class="text-2xl font-bold text-blue-800 text-center mb-6">പൊട്ടിയ സ്കെയിൽ</h3>
+                <div class="bg-white p-4 rounded-xl shadow-sm mb-6 border border-blue-100">
+                    <p class="font-semibold text-gray-700 text-lg mb-2">എന്റെ സ്കെയിൽ പൊട്ടിപ്പോയി. 8 സെൻ്റിമീറ്റർ 4 മില്ലിമീറ്റർ നീളമുള്ള കഷണം എൻ്റെ കൈയിലുണ്ട്. രണ്ടും കൂടെ ചേർന്നാൽ 15 സെൻ്റിമീറ്റർ ആകണം.</p>
+                    <p class="font-bold text-blue-900 text-lg">ബാക്കി ഭാഗത്തിൻ്റെ നീളം എങ്ങനെ കണക്കാക്കാം?</p>
+                </div>
+                
+                <div class="space-y-4 font-bold text-lg text-gray-700 mb-6">
+                    <div class="bg-blue-100 p-3 rounded-lg flex items-center justify-between flex-wrap">
+                        <span>ആകെ നീളം (15 സെ.മീ) മി.മീറ്ററിൽ:</span>
+                        <input type="number" id="add1" class="fillbox w-28" placeholder="150">
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-lg flex items-center justify-between flex-wrap">
+                        <span>കൈയിലുള്ള കഷണം (8 സെ.മീ 4 മി.മീ) മി.മീറ്ററിൽ:</span>
+                        <input type="number" id="add2" class="fillbox w-28" placeholder="84">
+                    </div>
+                    <div class="bg-blue-200 p-3 rounded-lg border-2 border-blue-300 flex items-center justify-between flex-wrap">
+                        <span>ബാക്കി കഷണത്തിൻ്റെ നീളം (വ്യത്യാസം):</span>
+                        <div>
+                            <input type="number" id="add3" class="fillbox w-20"> <span>സെ.മീ</span>
+                            <input type="number" id="add4" class="fillbox w-20"> <span>മി.മീ</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button class="bg-blue-600 text-white px-8 py-2 rounded-full font-bold text-lg shadow hover:bg-blue-700" onclick="checkAddLength()">പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkAddLength() {
+        const a1 = parseInt(document.getElementById('add1').value);
+        const a2 = parseInt(document.getElementById('add2').value);
+        const a3 = parseInt(document.getElementById('add3').value);
+        const a4 = parseInt(document.getElementById('add4').value);
+        let allCorrect = true;
+
+        if(a1 === 150) document.getElementById('add1').style.borderColor = '#4CAF50';
+        else { document.getElementById('add1').style.borderColor = '#F44336'; allCorrect = false; }
+        
+        if(a2 === 84) document.getElementById('add2').style.borderColor = '#4CAF50';
+        else { document.getElementById('add2').style.borderColor = '#F44336'; allCorrect = false; }
+
+        if(a3 === 6) document.getElementById('add3').style.borderColor = '#4CAF50';
+        else { document.getElementById('add3').style.borderColor = '#F44336'; allCorrect = false; }
+
+        if(a4 === 6) document.getElementById('add4').style.borderColor = '#4CAF50';
+        else { document.getElementById('add4').style.borderColor = '#F44336'; allCorrect = false; }
+
+        if(allCorrect) handleCorrect("ഉത്തരം ശരിയാണ്! 150 - 84 = 66 മി.മീ (6 സെ.മീ 6 മി.മീ)");
+        else handleWrong();
+    }
+
+    function renderConvCmMM(container) {
+        container.innerHTML = `
+            <div class="space-y-6 bg-pink-50 p-6 rounded-2xl border-4 border-pink-200">
+                <h3 class="text-2xl font-bold text-pink-800 text-center mb-4">സെൻ്റിമീറ്ററും മില്ലിമീറ്ററും</h3>
+                <p class="text-center font-bold text-gray-700 bg-white p-2 rounded-lg">1 സെൻ്റിമീറ്റർ = 10 മില്ലിമീറ്റർ</p>
+                <div class="space-y-4 text-lg font-bold text-gray-700">
+                    <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm flex-wrap gap-2">
+                        <span>5 സെൻ്റിമീറ്റർ = </span> 
+                        <div><input type="number" id="cv1" class="fillbox w-28"> <span>മില്ലിമീറ്റർ</span></div>
+                    </div>
+                    <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm flex-wrap gap-2">
+                        <span>1 സെ.മീ 8 മി.മീ = </span> 
+                        <div><input type="number" id="cv2" class="fillbox w-28"> <span>മില്ലിമീറ്റർ</span></div>
+                    </div>
+                    <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm flex-wrap gap-2">
+                        <span>70 മില്ലിമീറ്റർ = </span> 
+                        <div><input type="number" id="cv3" class="fillbox w-28"> <span>സെൻ്റിമീറ്റർ</span></div>
+                    </div>
+                    <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm flex-wrap gap-2">
+                        <span>24 മില്ലിമീറ്റർ = </span> 
+                        <div><input type="number" id="cv4" class="fillbox w-20"> <span>സെ.മീ</span> <input type="number" id="cv5" class="fillbox w-20"> <span>മി.മീ</span></div>
+                    </div>
+                </div>
+                <div class="text-center mt-6">
+                    <button class="bg-pink-600 text-white px-8 py-2 rounded-full font-bold text-lg shadow hover:bg-pink-700" onclick="checkConvCmMM()">ഉത്തരങ്ങൾ പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkConvCmMM() {
+        const answers = [50, 18, 7, 2, 4];
+        let allCorrect = true;
+        answers.forEach((ans, index) => {
+            const input = document.getElementById(`cv${index+1}`);
+            if(input && parseInt(input.value) === ans) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        });
+        if(allCorrect) handleCorrect("എല്ലാ ഉത്തരങ്ങളും ശരിയാണ്!");
+        else handleWrong();
+    }
+
+    function renderConvKmM(container) {
+        container.innerHTML = `
+            <div class="space-y-6 bg-teal-50 p-6 rounded-2xl border-4 border-teal-200">
+                <h3 class="text-2xl font-bold text-teal-800 text-center mb-4">കിലോമീറ്ററും മീറ്ററും</h3>
+                <p class="text-center font-bold text-gray-700 bg-white p-2 rounded-lg mb-4">1 കിലോമീറ്റർ = 1000 മീറ്റർ <br> അര കിലോമീറ്റർ = 500 മീറ്റർ</p>
+                <div class="space-y-4 text-lg font-bold text-gray-700">
+                    <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm flex-wrap gap-2">
+                        <span>2500 മീറ്റർ = </span> 
+                        <div>
+                            <input type="number" id="ck1" class="fillbox w-20"> കി.മീ 
+                            <input type="number" id="ck2" class="fillbox w-24"> മീറ്റർ
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm flex-wrap gap-2">
+                        <span>4 കിലോമീറ്റർ 500 മീറ്റർ = </span> 
+                        <div><input type="number" id="ck3" class="fillbox w-28"> <span>മീറ്റർ</span></div>
+                    </div>
+                    <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm flex-wrap gap-2">
+                        <span>3 കിലോമീറ്റർ 800 മീറ്റർ = </span> 
+                        <div><input type="number" id="ck4" class="fillbox w-28"> <span>മീറ്റർ</span></div>
+                    </div>
+                </div>
+                <div class="text-center mt-6">
+                    <button class="bg-teal-600 text-white px-8 py-2 rounded-full font-bold text-lg shadow hover:bg-teal-700" onclick="checkConvKmM()">ഉത്തരങ്ങൾ പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkConvKmM() {
+        const answers = [2, 500, 4500, 3800];
+        let allCorrect = true;
+        answers.forEach((ans, index) => {
+            const input = document.getElementById(`ck${index+1}`);
+            if(input && parseInt(input.value) === ans) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        });
+        if(allCorrect) handleCorrect("എല്ലാ ഉത്തരങ്ങളും ശരിയാണ്!");
+        else handleWrong();
+    }
+
+    function renderProbWire(container) {
+        container.innerHTML = `
+            <div class="space-y-6 bg-yellow-50 p-6 rounded-2xl border-4 border-yellow-300">
+                <div class="bg-white p-5 rounded-xl shadow border-l-4 border-yellow-500">
+                    <p class="text-xl font-bold mb-4">🔌 കേബിൾ വലിക്കാം</p>
+                    <p class="text-lg font-semibold text-gray-700 mb-4">ചീലിക്കോട് പഞ്ചായത്ത് 3 സ്കൂളുകളിൽ കെ-ഫോൺ കൊടുക്കുന്നു. ആകെ 20 കിലോമീറ്റർ ദൂരം കേബിൾ വലിക്കണം. ആദ്യത്തെ സ്കൂളിലേക്ക് 12 കിലോമീറ്റർ 673 മീറ്റർ കേബിൾ വലിച്ചു. ബാക്കി എത്ര ദൂരം കേബിൾ വലിക്കണം?</p>
+                    
+                    <div class="space-y-3 font-bold text-gray-800">
+                        <div class="bg-yellow-100 p-2 rounded flex justify-between">
+                            <span>ആകെ ദൂരം മീറ്ററിൽ (20 × 1000) =</span>
+                            <input type="number" id="pw1" class="fillbox w-32">
+                        </div>
+                        <div class="bg-yellow-100 p-2 rounded flex justify-between">
+                            <span>വലിച്ച കേബിൾ മീറ്ററിൽ =</span>
+                            <input type="number" id="pw2" class="fillbox w-32" placeholder="12673">
+                        </div>
+                        <div class="bg-yellow-200 p-3 rounded border-2 border-yellow-400 flex items-center justify-between mt-2">
+                            <span>ബാക്കി കേബിൾ വലിക്കേണ്ട ദൂരം:</span>
+                            <div>
+                                <input type="number" id="pw3" class="fillbox w-20"> <span>കി.മീ</span>
+                                <input type="number" id="pw4" class="fillbox w-20"> <span>മീറ്റർ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button class="bg-yellow-600 text-white px-8 py-2 rounded-full font-bold text-lg shadow hover:bg-yellow-700" onclick="checkProbWire()">ഉത്തരങ്ങൾ പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkProbWire() {
+        const answers = [20000, 12673, 7, 327];
+        let allCorrect = true;
+        answers.forEach((ans, index) => {
+            const input = document.getElementById(`pw${index+1}`);
+            if(input && parseInt(input.value) === ans) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        });
+        if(allCorrect) handleCorrect("അഭിനന്ദനങ്ങൾ! പ്രശ്നം പരിഹരിച്ചു! 20000 - 12673 = 7327 മീറ്റർ");
+        else handleWrong();
+    }
+
+    function renderProbRoad(container) {
+         container.innerHTML = `
+            <div class="space-y-6 bg-gray-100 p-6 rounded-2xl border-4 border-gray-300">
+                <div class="bg-white p-5 rounded-xl shadow border-l-4 border-gray-600">
+                    <p class="text-xl font-bold mb-4">🛣️ റോഡ് ടാറിങ്ങ്</p>
+                    <p class="text-lg font-semibold text-gray-700 mb-4">ഒരു റോഡ് 9 കിലോമീറ്ററും 825 മീറ്ററുമാണ് ടാറ് ചെയ്യേണ്ടത്. ആദ്യത്തെ ദിവസം 4 കിലോമീറ്ററും 300 മീറ്ററും ടാർ ചെയ്തു. ബാക്കി എത്ര ദൂരം ടാറ് ചെയ്യാനുണ്ട്?</p>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg space-y-3 font-bold">
+                         <div class="flex items-center justify-between">
+                            <span>കിലോമീറ്ററുകൾ കുറയ്ക്കുക (9 - 4) =</span>
+                            <div><input type="number" id="pr1" class="fillbox w-20"> കി.മീ</div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>മീറ്ററുകൾ കുറയ്ക്കുക (825 - 300) =</span>
+                            <div><input type="number" id="pr2" class="fillbox w-20"> മീറ്റർ</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button class="bg-gray-700 text-white px-8 py-2 rounded-full font-bold text-lg shadow hover:bg-gray-800" onclick="checkProbRoad()">ഉത്തരങ്ങൾ പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkProbRoad() {
+        const p1 = document.getElementById('pr1');
+        const p2 = document.getElementById('pr2');
+        let allCorrect = true;
+
+        if(parseInt(p1.value) === 5) { p1.style.borderColor = '#4CAF50'; p1.style.backgroundColor = '#E8F5E9'; }
+        else { p1.style.borderColor = '#F44336'; p1.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+
+        if(parseInt(p2.value) === 525) { p2.style.borderColor = '#4CAF50'; p2.style.backgroundColor = '#E8F5E9'; }
+        else { p2.style.borderColor = '#F44336'; p2.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+
+        if(allCorrect) handleCorrect("ശരിയാണ്! ബാക്കി ദൂരം 5 കിലോമീറ്റർ 525 മീറ്റർ.");
+        else handleWrong();
+    }
+
+    function renderWSRibbon(container) {
+         container.innerHTML = `
+            <div class="space-y-6">
+                <h3 class="text-xl font-bold text-pink-800 border-b-2 border-pink-200 pb-2">🎀 റിബൺ മുറിക്കാം</h3>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-pink-100 mb-4">
+                    <p class="font-semibold text-gray-700 mb-4 text-lg">42 സെൻ്റിമീറ്റർ 50 മില്ലിമീറ്റർ നീളമുള്ള പച്ച റിബണിൽ നിന്നും 10 സെൻ്റിമീറ്റർ 5 മില്ലിമീറ്റർ മുറിച്ചെടുത്തു. ബാക്കി എത്ര?</p>
+                    <div class="flex items-center gap-4 bg-pink-50 p-4 rounded-xl border border-pink-200 flex-wrap">
+                        <span class="font-bold">ഉത്തരം:</span>
+                        <div><input type="number" id="ws1_cm" class="fillbox w-20"> സെ.മീ</div>
+                        <div><input type="number" id="ws1_mm" class="fillbox w-20"> മി.മീ</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-pink-100">
+                    <p class="font-semibold text-gray-700 mb-4 text-lg">ജാൻവിയുടെ റിബണിന് 24 സെ.മീ 6 മി.മീ നീളമുണ്ട്. അഭിയുടെ റിബണിന് 19 സെ.മീ 4 മി.മീ നീളമുണ്ട്. രണ്ടും കൂട്ടിച്ചേർത്താൽ ആകെ നീളം എത്ര?</p>
+                    <div class="flex items-center gap-4 bg-pink-50 p-4 rounded-xl border border-pink-200 flex-wrap">
+                        <span class="font-bold">ആകെ നീളം:</span>
+                        <div><input type="number" id="ws2_cm" class="fillbox w-20"> സെ.മീ</div>
+                        <div><input type="number" id="ws2_mm" class="fillbox w-20"> മി.മീ (0)</div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="bg-pink-600 text-white px-6 py-2 rounded-full font-bold shadow hover:bg-pink-700" onclick="checkWSRibbon()">ഉത്തരങ്ങൾ പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkWSRibbon() {
+        const ans = [
+            { id: 'ws1_cm', val: 32 }, { id: 'ws1_mm', val: 45 },
+            { id: 'ws2_cm', val: 44 }, { id: 'ws2_mm', val: 0 }
+        ];
+        
+        let allCorrect = true;
+        ans.forEach(item => {
+            const input = document.getElementById(item.id);
+            if(input && parseInt(input.value) === item.val) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        });
+        if(allCorrect) handleCorrect("എല്ലാ ഉത്തരങ്ങളും ശരിയാണ്!");
+        else playSound('wrong');
+    }
+    
+    function renderWSDistance(container) {
+         container.innerHTML = `
+            <div class="space-y-6">
+                <h3 class="text-xl font-bold text-blue-800 border-b-2 border-blue-200 pb-2">🚲 യാത്രാദൂരം</h3>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-blue-100 mb-4 text-center">
+                    <div class="text-5xl mb-4">🏃</div>
+                    <p class="font-semibold text-gray-700 mb-4 text-lg">മനു സൈക്കിളിൽ സ്കൂളിലേക്ക് പോയി തിരികെ വന്നു. ഒരു വശത്തേക്കുള്ള ദൂരം 2500 മീറ്റർ (രണ്ടര കിലോമീറ്റർ) ആണ്.</p>
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200 inline-block text-left">
+                        <p class="font-bold mb-3 text-blue-900">ആകെ സഞ്ചരിച്ച ദൂരം (2500 + 2500):</p>
+                        <div class="flex items-center gap-4 flex-wrap">
+                            <div><input type="number" id="ws_m" class="fillbox w-28"> മീറ്റർ</div>
+                            <span class="font-bold">അതായത്</span>
+                            <div><input type="number" id="ws_km" class="fillbox w-20"> കിലോമീറ്റർ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="bg-blue-600 text-white px-6 py-2 rounded-full font-bold shadow hover:bg-blue-700" onclick="checkWSDistance()">പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkWSDistance() {
+        const m = document.getElementById('ws_m');
+        const km = document.getElementById('ws_km');
+        let allCorrect = true;
+
+        if(parseInt(m.value) === 5000) { m.style.borderColor = '#4CAF50'; m.style.backgroundColor = '#E8F5E9'; }
+        else { m.style.borderColor = '#F44336'; m.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+
+        if(parseInt(km.value) === 5) { km.style.borderColor = '#4CAF50'; km.style.backgroundColor = '#E8F5E9'; }
+        else { km.style.borderColor = '#F44336'; km.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+
+        if(allCorrect) handleCorrect();
+        else handleWrong();
+    }
+
+    function renderQuiz() {
+        state.quizSubmitted = false;
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+        document.getElementById('quizScoreBox').classList.add('hidden');
+
+        QUIZ_QUESTIONS.forEach((q, qIndex) => {
+            let html = `
+                <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-teal-500 mb-4">
+                    <p class="text-lg font-bold mb-4">${qIndex + 1}. ${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="qopts_${qIndex}">
+            `;
+            q.options.forEach((opt, oIndex) => {
+                html += `<button class="quiz-opt border-2 border-gray-300 rounded-xl py-3 px-4 font-semibold text-gray-700 hover:bg-teal-50 hover:border-teal-300 transition-colors text-left" data-qi="${qIndex}" data-oi="${oIndex}" onclick="selectQuizOpt(${qIndex}, ${oIndex})">${opt}</button>`;
+            });
+            html += `</div></div>`;
+            container.innerHTML += html;
+        });
+    }
+
+    function selectQuizOpt(qIndex, oIndex) {
+        if(state.quizSubmitted) return;
+        playSound('click');
+        const opts = document.querySelectorAll(`#qopts_${qIndex} .quiz-opt`);
+        opts.forEach(opt => opt.classList.remove('bg-teal-100', 'border-teal-500', 'selected'));
+        const selected = document.querySelector(`#qopts_${qIndex} .quiz-opt[data-oi="${oIndex}"]`);
+        selected.classList.add('bg-teal-100', 'border-teal-500', 'selected');
+    }
+
+    function submitQuiz() {
+        if(state.quizSubmitted) return;
+        
+        let allAnswered = true;
+        QUIZ_QUESTIONS.forEach((q, i) => {
+            if(!document.querySelector(`#qopts_${i} .quiz-opt.selected`)) allAnswered = false;
+        });
+
+        if(!allAnswered) {
+            alert("എല്ലാ ചോദ്യങ്ങൾക്കും ഉത്തരം നൽകുക.");
+            return;
+        }
+
+        state.quizSubmitted = true;
+        let score = 0;
+
+        QUIZ_QUESTIONS.forEach((q, qIndex) => {
+            const selected = document.querySelector(`#qopts_${qIndex} .quiz-opt.selected`);
+            const opts = document.querySelectorAll(`#qopts_${qIndex} .quiz-opt`);
+            
+            opts.forEach(opt => {
+                const oi = parseInt(opt.dataset.oi);
+                if (oi === q.ans) {
+                    opt.classList.remove('border-gray-300', 'hover:bg-teal-50');
+                    opt.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                } else if (opt.classList.contains('selected')) {
+                    opt.classList.remove('bg-teal-100', 'border-teal-500');
+                    opt.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                }
+            });
+
+            if (selected && parseInt(selected.dataset.oi) === q.ans) score++;
+        });
+
+        const scoreBox = document.getElementById('quizScoreBox');
+        scoreBox.classList.remove('hidden');
+        scoreBox.innerHTML = `നിങ്ങളുടെ സ്കോർ: <span class="text-3xl text-teal-700 ml-2">${score} / ${QUIZ_QUESTIONS.length}</span>`;
+        
+        if(score >= 4) { playSound('correct'); state.score += 20; updateScore(); } 
+        else { playSound('wrong'); }
+    }
+
+    function renderModelQP() {
+        const container = document.getElementById('modelQPContainer');
+        container.innerHTML = `
+            <div class="text-center mb-8 border-b-2 border-gray-200 pb-4">
+                <h2 class="text-2xl font-extrabold text-blue-800">മോഡൽ ചോദ്യപേപ്പർ</h2>
+                <p class="text-gray-600 font-semibold mt-1">യൂണിറ്റ് 8 : ഇങ്ങനെ അളക്കാം</p>
+            </div>
+            <div class="space-y-6">
+                <div><h3 class="font-bold text-lg mb-2">1. പൂരിപ്പിക്കുക.</h3><p class="ml-4 font-semibold text-gray-700">4 കിലോമീറ്റർ 500 മീറ്റർ = <span class="border-b border-black w-12 inline-block"></span> മീറ്റർ</p></div>
+                <div><h3 class="font-bold text-lg mb-2">2. ദൂരം കണ്ടെത്തുക.</h3><p class="ml-4 font-semibold text-gray-700">സ്കൂളിൽ നിന്ന് പാർക്കിലേക്ക് 30 കിലോമീറ്ററാണ് ദൂരം. 17 കിലോമീറ്റർ 260 മീറ്റർ യാത്ര ചെയ്തു. ഇനി എത്ര ദൂരം പോകണം?</p></div>
+                <div><h3 class="font-bold text-lg mb-2">3. നീളം കൂട്ടുക.</h3><p class="ml-4 font-semibold text-gray-700">24 സെൻ്റിമീറ്റർ 6 മില്ലിമീറ്റർ നീളമുള്ള റിബണും 19 സെൻ്റിമീറ്റർ 4 മില്ലിമീറ്റർ നീളമുള്ള റിബണും ചേർത്തുവച്ചാൽ ആകെ നീളം എത്ര?</p></div>
+            </div>
+            <div class="mt-8 pt-4 border-t-2 border-gray-200">
+                <button class="bg-gray-200 text-gray-800 px-6 py-2 rounded-lg font-bold hover:bg-gray-300" onclick="document.getElementById('mqpAnswers').classList.toggle('hidden')">💡 ഉത്തരങ്ങൾ കാണുക</button>
+                <div id="mqpAnswers" class="hidden mt-4 bg-green-50 border border-green-200 p-4 rounded-lg space-y-2 font-semibold text-green-900">
+                    <p>1. 4500 മീറ്റർ</p>
+                    <p>2. 12 കിലോമീറ്റർ 740 മീറ്റർ (30000 - 17260 = 12740 മീറ്റർ)</p>
+                    <p>3. 44 സെൻ്റിമീറ്റർ</p>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderUnitQP() {
+        const paper = document.getElementById('unitQPPaper');
+        paper.innerHTML = `
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold underline">യൂണിറ്റ് മൂല്യനിർണ്ണയം</h2>
+                <h3 class="text-xl font-semibold mt-1">ഗണിതം - ക്ലാസ് 4 (ഇങ്ങനെ അളക്കാം)</h3>
+            </div>
+            <div class="flex justify-between font-bold border-b-2 border-black pb-2 mb-6">
+                <span>പേര്: ........................</span><span>സമയം: 45 മിനിറ്റ്</span>
+            </div>
+            <div class="space-y-6 text-lg">
+                <div><p class="font-bold">1. ശരിയായ അളവ് തിരഞ്ഞെടുക്കുക.</p><p class="ml-4 mt-2">അഞ്ചേമുക്കാൽ കിലോമീറ്റർ എന്നത്</p><p class="ml-6 mt-1">a) 5 കി.മീ 500 മീ <br>b) 5 കി.മീ 750 മീ <br>c) 5 കി.മീ 250 മീ</p></div>
+                <div><p class="font-bold">2. ക്രിയ ചെയ്യുക.</p><p class="ml-4 mt-2">9 കിലോമീറ്റർ 300 മീറ്ററും 7 കിലോമീറ്റർ 900 മീറ്ററും കൂട്ടുക.</p><div class="h-24"></div></div>
+                <div><p class="font-bold">3. കണക്കാക്കുക.</p><p class="ml-4 mt-2">ഒരു കിലോമീറ്റർ നീളമുള്ള പൈപ്പ് ലൈൻ ഇടണം. അതിൽ 673 മീറ്റർ പൈപ്പ് ഇട്ടു കഴിഞ്ഞു. ഇനി എത്ര മീറ്റർ പൈപ്പ് ഇടാനുണ്ട്?</p><div class="h-24"></div></div>
+                <div><p class="font-bold">4. റിബൺ മുറിക്കാം.</p><p class="ml-4 mt-2">35 സെൻ്റിമീറ്റർ 8 മില്ലിമീറ്റർ നീളമുള്ള റിബണിൽ നിന്ന് 10 സെൻ്റിമീറ്റർ 5 മില്ലിമീറ്റർ മുറിച്ചു മാറ്റിയാൽ ബാക്കി നീളം എത്ര?</p></div>
+            </div>
+        `;
+    }
+
+    function handleCorrect(msg = "ഉത്തരം ശരിയാണ്!") {
+        playSound('correct');
+        state.score += 10; updateScore();
+        showFeedbackModal('🏅', 'കൊള്ളാം!', msg, 'text-teal-700', 'bg-teal-600', 'hover:bg-teal-700');
+    }
+
+    function handleWrong() {
+        playSound('wrong');
+        showFeedbackModal('🤔', 'അയ്യോ!', 'ഒന്നുകൂടി ശ്രമിച്ചു നോക്കൂ.', 'text-red-700', 'bg-red-600', 'hover:bg-red-700');
+    }
+
+    function showFeedbackModal(icon, title, msg, titleClass, btnClass, btnHover) {
+        document.getElementById('modalIcon').innerText = icon;
+        const titleEl = document.getElementById('modalTitle');
+        titleEl.innerText = title; titleEl.className = `text-2xl font-extrabold mb-2 ${titleClass}`;
+        document.getElementById('modalMsg').innerText = msg;
+        const btnEl = document.querySelector('#modalContent button');
+        btnEl.className = `${btnClass} text-white px-8 py-2 rounded-full font-bold text-lg transition-colors ${btnHover}`;
+        
+        const modal = document.getElementById('feedbackModal');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+        const content = document.getElementById('modalContent');
+        setTimeout(() => { content.classList.remove('scale-95'); content.classList.add('scale-100'); }, 10);
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('feedbackModal');
+        const content = document.getElementById('modalContent');
+        content.classList.remove('scale-100'); content.classList.add('scale-95');
+        setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 200);
+    }
+
+    function updateScore() { document.getElementById('valScore').innerText = state.score; }
+    function printPage() { window.print(); }
+
+    window.onload = function() {
+        updateScore();
+        document.body.addEventListener('click', initAudio, { once: true });
+        document.body.addEventListener('touchstart', initAudio, { once: true });
+    };
+</script>
+</body>
+</html>
